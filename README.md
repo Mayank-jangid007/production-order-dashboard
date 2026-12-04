@@ -8,6 +8,10 @@ so the team can spot which pending orders need attention first.
 
 Built as a pre-interview task for SuDu AI.
 
+**Live demo:** https://production-order-dashboard-si12.onrender.com — hosted on
+Render's free tier, so the service sleeps when idle and the first load can take
+around 50 seconds.
+
 ![Production Order Dashboard](docs/dashboard.png)
 
 ## Features
@@ -22,6 +26,19 @@ Built as a pre-interview task for SuDu AI.
 - Priority score (0–100) computed from status + quantity
 - Loading, error and empty states on the dashboard
 - Unit tests on both sides (API + store/component tests)
+
+## Beyond the brief
+
+The core brief asked for the orders table, a create form, status updates,
+search/filter, tests and documentation. This submission also covers the brief's
+bonus items, plus a few extras:
+
+- **JWT authentication** (bonus) — creating, updating and deleting orders needs a login; the list itself stays readable without one
+- **Priority score** (bonus) — every order gets a 0–100 score and a High/Medium/Low label from its status and quantity
+- **Live deployment** (bonus) — the frontend and API run as a single service on Render (link above)
+- **Stat cards** — total and per-status counts at the top of the dashboard, backed by a dedicated `/api/orders/stats` endpoint that uses one aggregate query
+- **Priority sorting** — the list can be ordered by urgency, highest score first, computed in SQL before pagination
+- **Delete flow** — orders can be removed from the table (login required, with a confirm step)
 
 ## Tech stack
 
